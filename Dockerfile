@@ -8,7 +8,7 @@
 # The error message from a failed check isn't very helpful. Run
 # `docker build --check .` to see the details.
 
-ARG UV_VERSION=0.13.9
+ARG UV_VERSION=0.13.13
 ARG PNPM_VERSION=12.22.0
 
 # When bumping pnpm, update all of these together:
