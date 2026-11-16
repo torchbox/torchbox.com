@@ -22,6 +22,7 @@ dependencies = [
     "django-storages[boto3]~=1.14.0",
     "dj-database-url~=3.1.0",
     "wagtail-accessibility~=2.0.0",
+    "wagtail-ai~=3.1.0",
     "wagtail-lite-youtube-embed~=0.3.0",
     "wagtail-markdown~=0.15.0",
     "wagtailmedia~=0.19.0",

@@ -6,6 +6,9 @@ Add your changes to the Unreleased section and move them to the appropriate sect
 
 ## Unreleased
 
+- [AHMJ-525](https://torchbox.atlassian.net/browse/AHMJ-525) - Re-enable Wagtail AI
+  - Reinstall `wagtail-ai`, now that `django-ai-core` lazy-loads its LLM provider SDKs, resolving the memory usage issue that led to its removal in TWE-712.
+
 ## 2026-12-09
 
 - [TWE-745](https://torchbox.atlassian.net/browse/TWE-745) - Security update: Wagtail 8.1.1 (GHSA-mmv3-g3fm-h5p5, GHSA-88jr-pf7x-vj57, GHSA-8wrj-7wfc-w73m, GHSA-g96j-c96w-95m3, GHSA-8983-74gw-2w3c, GHSA-c5rv-9mj8-cg2c, GHSA-qwfp-r47x-x94x)
