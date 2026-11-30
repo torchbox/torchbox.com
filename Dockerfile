@@ -1,9 +1,8 @@
 ARG UV_VERSION=0.13.9
 ARG PNPM_VERSION=12.22.0
-ARG PNPM_HASH=894940a3d9a57dfa6fd373990fb4e41e09c2f2d76d982ed1d75275d39267f988fb4e2d40900cbe9921c68d97c67aa1a1096d276633db248f7b34927ac9ddb7a4
 
 # When bumping pnpm, update all of these together:
-#   - PNPM_VERSION and PNPM_HASH above (PNPM_HASH is used by the dev stage)
+#   - PNPM_VERSION above
 #   - the image digest on this FROM line
 #   - packageManager and devEngines.packageManager.version in package.json
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION}@sha256:81346f048d668195928d441b80efc0df300474ed8bf81789e4554ec0079079d0 AS frontend-deps
@@ -16,7 +15,7 @@ WORKDIR /app
 # The pnpm image has no Node, so install the version from .nvmrc,
 # the same file CI and the dev stage use.
 COPY .nvmrc ./
-RUN pnpm runtime set node "$(cat .nvmrc)" -g
+RUN pnpm runtime set node "$(tr -d 'v \n' < .nvmrc)" -g
 
 # Install front-end dependencies.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json webpack.config.js ./
@@ -140,19 +139,19 @@ USER tbx
 # Load shortcuts
 COPY ./docker/bashrc.sh /home/tbx/.bashrc
 
-# Install nvm and node/npm
-ARG NVM_VERSION=0.40.3
-COPY --chown=tbx .nvmrc ./
-RUN curl https://raw.githubusercontent.com/nvm-sh/nvm/v${NVM_VERSION}/install.sh | bash \
-    && bash --login -c "nvm install --no-progress && nvm alias default $(nvm run --silent --version)"
+# Copy pnpm from the pinned frontend-deps stage so engineers can run pnpm
+# commands in this container. It's a standalone binary, so it needs no Node.
+# See https://pnpm.io/docker#adding-pnpm-to-your-own-image
+COPY --from=frontend-deps /opt/pnpm /opt/pnpm
+USER root
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
+USER tbx
 
-# Provision pnpm (via corepack) so engineers can run pnpm commands in this
-# container. The nvm-installed node ships no corepack (Node 25+ dropped it).
-ARG PNPM_VERSION
-ARG PNPM_HASH
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN bash --login -c "npm install -g corepack@0.36.0 && corepack enable pnpm && corepack prepare \"pnpm@${PNPM_VERSION}+sha512.${PNPM_HASH}\" --activate && pnpm --version"
+# Install the Node version from .nvmrc through pnpm, as the frontend-deps stage does.
+ENV PNPM_HOME="/home/tbx/.local/share/pnpm"
+ENV PATH="$PNPM_HOME/bin:$PATH"
+COPY --chown=tbx .nvmrc ./
+RUN pnpm runtime set node "$(tr -d 'v \n' < .nvmrc)" -g && node --version
 
 # Pull in the node modules for the frontend (from deps-only stage, no build needed)
 COPY --chown=tbx --from=frontend-deps /app/node_modules ./node_modules
