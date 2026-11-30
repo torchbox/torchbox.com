@@ -31,13 +31,16 @@ AI title and description panels and image description aren't set up in this proj
 
 ## Local development
 
-Either pass the environment variables when starting the server:
+Add the variables to a `.env` file in the project root (see `.env.example`):
 
 ```
-docker compose exec -e WAGTAIL_AI_ENABLED=true -e OPENAI_API_KEY=sk-... web python manage.py runserver 0.0.0.0:8000
+WAGTAIL_AI_ENABLED=true
+OPENAI_API_KEY=sk-...
 ```
 
-Or copy the Wagtail AI block from `tbx/settings/local.py.example` into your `local.py`, uncomment it and set `LOCAL_TESTING_OPENAI_API_KEY`. Copy the whole block: `local.py` loads after `base.py` has built `INSTALLED_APPS` and the rich text features, and its `WAGTAIL_AI` replaces the one from `base.py`.
+The `web` service loads `.env` when its container is created, so run `fab restart` after a change. Its `docker compose up` recreates the container when `.env` has changed. A plain `docker compose restart` doesn't reload it. To turn Wagtail AI off, set `WAGTAIL_AI_ENABLED=false` or remove the line, then recreate the container.
+
+Don't set `WAGTAIL_AI_ENABLED` in `local.py`. `base.py` reads it from the environment and uses it to build `INSTALLED_APPS` and the rich text features before `local.py` loads, so changing it there does nothing.
 
 On Wagtail 8 the rich text toolbar only appears while the cursor is in the field.
 
@@ -51,6 +54,7 @@ On Wagtail 8 the rich text toolbar only appears while the cursor is in the field
 
 A failed AI button shows `POST /admin/ai/text_completion/ 500` in the browser console, often followed by `Minified React error #200`, which can be ignored. The real error is in the runserver console:
 
-- **`KeyError: 'BACKENDS'`:** `WAGTAIL_AI` has no `BACKENDS`, usually because `local.py` defines only `PROVIDERS`.
-- **`openai.AuthenticationError` (401):** the OpenAI key is missing or wrong.
+- **`KeyError: 'BACKENDS'`:** `WAGTAIL_AI` has no `BACKENDS`, usually because `local.py` overrides `WAGTAIL_AI` with only `PROVIDERS`.
+- **`openai.AuthenticationError` (401):** the OpenAI key is missing or wrong. If it's in `.env`, check the container was recreated after you added it.
+- **The wand still shows after turning the flag off:** the container still has the old environment. Recreate it as above.
 - **`NoTokenLimitFound`:** a custom `BACKENDS` config has no `TOKEN_LIMIT` for a model wagtail-ai doesn't know.
