@@ -28,11 +28,27 @@ class EventIndexPage(BasePage):
         FieldPanel("events"),
     ]
 
+    def get_complete_events(self):
+        """Events with the fields the listing relies on.
+
+        Avoids errors being thrown in preview when an event may be missing some required fields
+        """
+        for event in self.events:
+            value = event.value
+            if (
+                value.get("title")
+                and value.get("start_date")
+                and value.get("url")
+                and value.get("type")
+                and all(value.get("type"))
+            ):
+                yield value
+
     def get_event_type_choices(self):
         """Event-type (slug, name) choices for the types actually in use."""
         types = {}
-        for event in self.events:
-            for event_type in event.value.get("type"):
+        for value in self.get_complete_events():
+            for event_type in value.get("type"):
                 types[event_type.slug] = event_type.name
         return sorted(types.items(), key=lambda item: item[1].lower())
 
@@ -56,8 +72,7 @@ class EventIndexPage(BasePage):
 
         upcoming = []
         past = []
-        for event in self.events:
-            value = event.value
+        for value in self.get_complete_events():
             if not matches_type(value):
                 continue
             start_date = value.get("start_date")
