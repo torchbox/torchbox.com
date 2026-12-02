@@ -60,9 +60,9 @@ dev = [
 ]
 
 [tool.uv]
+# The site isn't installed as a package. uv installs only the locked
+# dependencies, and PYTHONPATH in the Dockerfile makes tbx importable, so no
+# build backend is fetched outside the lock.
+package = false
 exclude-newer = "3 days"
 required-version = ">=0.13"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"

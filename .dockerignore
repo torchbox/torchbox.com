@@ -1,6 +1,16 @@
 /tbx/static_compiled/
 /tbx/settings/local.py
 
+# Local secrets, database dumps, docs, CI and editor config: the image doesn't
+# need them. The dev container mounts docs/ from the host for mkdocs serve, and
+# the db container reads database_dumps/ through its own volume mount.
+/.env
+/database_dumps/
+/docs/
+/.github/
+/.ruff_cache/
+/.vscode/
+
 /Dockerfile
 /docker/Dockerfile*
 
