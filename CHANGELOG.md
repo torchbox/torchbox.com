@@ -6,7 +6,7 @@ Add your changes to the Unreleased section and move them to the appropriate sect
 
 ## Unreleased
 
-- [TWE-742](https://torchbox.atlassian.net/browse/TWE-742) - Security update: Django 5.2.20 (CVE-2026-124827, CVE-2026-132092 and 5 others)
+- [TWE-742](https://torchbox.atlassian.net/browse/TWE-742) - Security update: Django 5.2.20 (CVE-2026-124827, CVE-2026-132092 and 5 others) and soupsieve 4.1.3 (4 CVEs)
 
 ## 2026-11-10
 
