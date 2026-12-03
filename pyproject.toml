@@ -64,3 +64,4 @@ dev = [
 package = false
 exclude-newer = "3 days"
 required-version = ">=0.13"
+exclude-newer-package = {django = "2026-12-02T13:53:09Z"}
