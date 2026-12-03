@@ -13,7 +13,7 @@ dependencies = [
     "whitenoise~=6.12.0",
     "Wand~=0.7.0",
     "urllib3~=2.8.0",
-    "django-basic-auth-ip-whitelist~=0.8.0",
+    "django-basic-auth-ip-whitelist==0.9.0",
     "django-birdbath~=2.0.0",
     "django-csp~=4.0.0",
     "django-pattern-library~=1.6.0",
@@ -58,9 +58,10 @@ dev = [
 ]
 
 [tool.uv]
+# The site isn't installed as a package. uv installs only the locked
+# dependencies, and PYTHONPATH in the Dockerfile makes tbx importable, so no
+# build backend is fetched outside the lock.
+package = false
 exclude-newer = "3 days"
 required-version = ">=0.13"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+exclude-newer-package = {django = "2026-12-02T13:53:09Z"}

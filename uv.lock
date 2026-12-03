@@ -6,6 +6,9 @@ requires-python = "==3.15.*"
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P3D"
 
+[options.exclude-newer-package]
+django = "2026-12-02T13:53:09Z"
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -379,28 +382,28 @@ wheels = [
 
 [[package]]
 name = "django"
-version = "6.1.3"
+version = "6.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asgiref" },
     { name = "sqlparse" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz", hash = "sha256:b5d2d9e35295065d13b1927b3f19a59bd119f737aa6299def14ccca1ae3c8c0d", size = 11306257, upload-time = "2026-11-03T15:21:26.142Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz", hash = "sha256:15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef", size = 11335413, upload-time = "2026-12-02T12:54:18.173Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl", hash = "sha256:a0530e3fdac55d34ccc5893c36f6c57d7a7083064f3d414537e51473648b3290", size = 8424610, upload-time = "2026-11-03T15:21:19.64Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl", hash = "sha256:941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b", size = 8440762, upload-time = "2026-12-02T12:54:11.868Z" },
 ]
 
 [[package]]
 name = "django-basic-auth-ip-whitelist"
-version = "0.8.0"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d9/56/5db9ed5d746f82ae7b6d0a328a506622235ff50934d8048e93e38e942c25/django_basic_auth_ip_whitelist-0.8.0.tar.gz", hash = "sha256:edcff4ad789c9cf0c335c12366d5356f1f07d44172c2ecbfa5cb8ec914ea8252", size = 8421, upload-time = "2025-03-10T16:53:18.798Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a7/87/663da88af6cb3958a82971bb20037f8d7a11e0881f96366aff5213533a75/django_basic_auth_ip_whitelist-0.9.0.tar.gz", hash = "sha256:b1221fd2fbaf7087aa1935367a60bc68968169c4ee44cdd19552a9f754cb1a13", size = 8892, upload-time = "2026-11-18T11:39:40.9Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/98/e336f0cd4285b6343351af7de48f80513dd6e493fe850141720fabddfd45/django_basic_auth_ip_whitelist-0.8.0-py3-none-any.whl", hash = "sha256:e4e46c2c59b4dde3a318d8812b6640b4a714bc2d1a0647854dead7743f1202ee", size = 8461, upload-time = "2025-03-10T16:53:17.596Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/b6/e4dbe2d0f0663d38d0759ee2d909b3210d990fc46f0e6e846da1a4f99536/django_basic_auth_ip_whitelist-0.9.0-py3-none-any.whl", hash = "sha256:68d357049b1f74d95f0b288ec03051c44f2480f2c84c4c04c7f0579db818dd39", size = 8747, upload-time = "2026-11-18T11:39:39.54Z" },
 ]
 
 [[package]]
@@ -1548,7 +1551,7 @@ wheels = [
 [[package]]
 name = "tbx"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "dj-database-url" },
@@ -1606,7 +1609,7 @@ requires-dist = [
     { name = "beautifulsoup4", specifier = "~=4.15.0" },
     { name = "dj-database-url", specifier = "~=3.1.0" },
     { name = "django", specifier = "~=6.1.0" },
-    { name = "django-basic-auth-ip-whitelist", specifier = "~=0.8.0" },
+    { name = "django-basic-auth-ip-whitelist", specifier = "==0.9.0" },
     { name = "django-birdbath", specifier = "~=2.0.0" },
     { name = "django-csp", specifier = "~=4.0.0" },
     { name = "django-pattern-library", specifier = "~=1.6.0" },
