@@ -67,22 +67,17 @@ WORKDIR /app
 
 # OS packages for every environment: build tools and libpq for Python packages
 # that compile against them (psycopg also needs libpq at runtime), curl, git,
-# and the image optimisers. The cache mounts keep apt's lists and downloads
-# out of the image. `set -e` stops the build if any line fails, which a
-# heredoc doesn't do on its own.
-RUN --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
-    --mount=type=cache,target=/var/cache/apt,sharing=locked \
-    <<EOF
-    set -e
-    apt-get --quiet --yes update
-    apt-get --quiet --yes install --no-install-recommends \
+# and the image optimisers. Heroku builds this stage, and its builder has no
+# cache mounts or heredocs, so apt's lists are removed in the same step instead.
+RUN apt-get --quiet --yes update \
+    && apt-get --quiet --yes install --no-install-recommends \
         build-essential \
         curl \
         git \
         libpq-dev \
-        jpegoptim pngquant gifsicle libjpeg-progs webp
-    apt-get --quiet --yes autoremove
-EOF
+        jpegoptim pngquant gifsicle libjpeg-progs webp \
+    && apt-get --quiet --yes autoremove \
+    && rm -rf /var/lib/apt/lists/*
 
 # Set default environment variables. They are used at build time and runtime.
 # If you specify your own environment variables on Heroku or Dokku, they will
@@ -129,11 +124,10 @@ COPY --from=uv-binary /uv /usr/local/bin/uv
 
 USER tbx
 
-# Install your app's Python requirements. The cache mount keeps uv's cache
-# between builds and out of the image.
+# Install your app's Python requirements. Heroku builds this stage without
+# cache mounts, so uv runs without its cache to keep it out of the image.
 COPY --chown=tbx pyproject.toml uv.lock ./
-RUN --mount=type=cache,id=uv-cache,target=/home/tbx/.cache/uv,uid=$UID,gid=$GID \
-    uv sync --frozen ${UV_SYNC_ARGS}
+RUN uv sync --frozen --no-cache ${UV_SYNC_ARGS}
 
 # Load shortcuts. .bashrc links to the copy in /app/docker, so in the dev
 # container, where ./docker is mounted, edits to it apply without a rebuild.
@@ -143,9 +137,7 @@ RUN ln -sTf /app/docker/bashrc.sh /home/tbx/.bashrc
 
 FROM python-base AS production
 
-ARG UID
-ARG GID
-COPY --chown=$UID:$GID --from=frontend --link /app/tbx/static_compiled ./tbx/static_compiled
+COPY --chown=tbx --from=frontend /app/tbx/static_compiled ./tbx/static_compiled
 
 # Copy application code.
 COPY --chown=tbx . .
