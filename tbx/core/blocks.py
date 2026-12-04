@@ -898,7 +898,7 @@ class BaseEventBlock(blocks.StructBlock):
         end_date = value.get("end_date")
         end_time = value.get("end_time")
 
-        if end_date and end_date < start_date:
+        if start_date and end_date and end_date < start_date:
             errors["end_date"] = ErrorList(
                 [ValidationError("End date cannot be earlier than start date.")]
             )
