@@ -181,7 +181,7 @@ class HomePagePartnerLogo(Orderable):
     ]
 
 
-# Home Page
+@method_decorator(get_default_cache_control_decorator(), name="serve")
 class HomePage(
     ColourThemeMixin,
     ContactMixin,
