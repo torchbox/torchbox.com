@@ -9,13 +9,11 @@ from wagtail import urls as wagtail_urls
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail.contrib.sitemaps.views import sitemap
 from wagtail.documents import urls as wagtaildocs_urls
-from wagtail.models import Page
 from wagtail.utils.urlpatterns import decorate_urlpatterns
 
 from tbx.core import urls as torchbox_urls
 from tbx.core.utils.cache import (
     get_default_cache_control_decorator,
-    get_default_cache_control_method_decorator,
 )
 from tbx.core.views import robots, switch_mode
 
@@ -79,8 +77,6 @@ if getattr(settings, "PATTERN_LIBRARY_ENABLED", False) and apps.is_installed(
 
 # Set public URLs to use public cache.
 urlpatterns = decorate_urlpatterns(urlpatterns, get_default_cache_control_decorator())
-
-Page.serve = get_default_cache_control_method_decorator(Page.serve)
 
 # Join private and public URLs.
 urlpatterns = (

@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.decorators import method_decorator
 from django.utils.functional import cached_property
 from django.utils.safestring import mark_safe
 
@@ -10,6 +11,7 @@ from wagtail.models import Orderable, Page
 from wagtail.search import index
 from wagtail.snippets.models import register_snippet
 
+from tbx.core.utils.cache import get_default_cache_control_decorator
 from tbx.core.utils.fields import StreamField
 from tbx.core.utils.formatting import (
     convert_bold_links_to_pink,
@@ -129,6 +131,8 @@ class RelatedLink(LinkFields):
         abstract = True
 
 
+# Ensure all pages get default Cache-Control headers
+@method_decorator(get_default_cache_control_decorator(), name="serve")
 class BasePage(
     ColourThemeMixin,
     ContactMixin,
@@ -177,7 +181,7 @@ class HomePagePartnerLogo(Orderable):
     ]
 
 
-# Home Page
+@method_decorator(get_default_cache_control_decorator(), name="serve")
 class HomePage(
     ColourThemeMixin,
     ContactMixin,
