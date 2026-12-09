@@ -103,4 +103,4 @@ Add references to any custom templates that override the Wagtail admin templates
 
 ## Security
 
-Last security review: 2026-12-02
+Last security review: 2026-12-08
