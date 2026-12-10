@@ -101,6 +101,13 @@ Add references to any custom templates that override the Wagtail admin templates
   Evidence: `pnpm run lint:css` with `stylelint-config-torchbox@5.0.0` fails with `✖ Unknown rule declaration-block-single-line-max-declarations` on every `.scss` file.
   Release notes: https://github.com/torchbox/stylelint-config-torchbox/pull/54
 
+## GitHub Actions
+
+This project uses [Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)
+which locks the GitHub Actions workflow dependencies to specific versions, pinned to their exact hashes.
+
+To update the actions and the lockfile, see the [GitHub documentation](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies#5-keep-the-lockfile-current)
+
 ## Security
 
 Last security review: 2026-12-08
