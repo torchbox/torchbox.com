@@ -511,4 +511,6 @@ def update_body_word_count_on_page_publish(instance, **kwargs):
 @receiver(page_unpublished, sender=HistoricalWorkPage)
 def purge_index_page_on_publish(instance, **kwargs):
     # Wagtail only purges the published page itself; the index lists it too.
-    purge_page_from_cache(instance.get_parent().specific)
+    # parent_page_types isn't enforced outside the admin, so a root page has no parent.
+    if parent := instance.get_parent():
+        purge_page_from_cache(parent.specific)
