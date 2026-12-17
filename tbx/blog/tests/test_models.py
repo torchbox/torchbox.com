@@ -1,5 +1,6 @@
 import json
 from operator import attrgetter
+from unittest import mock
 
 from django.core.paginator import Page as PaginatorPage
 from django.template.loader import render_to_string
@@ -393,3 +394,21 @@ class TestBreadcrumbJSONLD(WagtailPageTestCase):
             self.assertIn("item", item)
             # In test environment, URLs might be None, so just check the field exists
             self.assertIsNotNone(item["item"])
+
+
+class TestBlogIndexPurgeOnPublish(WagtailPageTestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.blog_index = BlogIndexPageFactory()
+
+    def test_publishing_purges_index(self):
+        page = BlogPageFactory(parent=self.blog_index, live=False)
+        with mock.patch("tbx.blog.models.purge_page_from_cache") as purge:
+            page.save_revision().publish()
+        purge.assert_called_once_with(self.blog_index)
+
+    def test_unpublishing_purges_index(self):
+        page = BlogPageFactory(parent=self.blog_index)
+        with mock.patch("tbx.blog.models.purge_page_from_cache") as purge:
+            page.unpublish()
+        purge.assert_called_once_with(self.blog_index)

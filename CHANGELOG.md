@@ -6,6 +6,8 @@ Add your changes to the Unreleased section and move them to the appropriate sect
 
 ## Unreleased
 
+- Purge the work and blog index pages from the front-end cache when a case study or blog post is published or unpublished
+
 ## 2026-11-10
 
 - [TWE-738](https://torchbox.atlassian.net/browse/TWE-738) - Security update: Django 5.2.19 (CVE-2026-108147, CVE-2026-111211, CVE-2026-111362, CVE-2026-113593, CVE-2026-113733, CVE-2026-114582)

@@ -16,9 +16,10 @@ from wagtail.admin.panels import (
     MultiFieldPanel,
     PageChooserPanel,
 )
+from wagtail.contrib.frontend_cache.utils import purge_page_from_cache
 from wagtail.models import Page
 from wagtail.search import index
-from wagtail.signals import page_published
+from wagtail.signals import page_published, page_unpublished
 
 from bs4 import BeautifulSoup
 
@@ -331,3 +332,10 @@ class RelatedBlogPage(models.Model):
 def update_body_word_count_on_page_publish(instance, **kwargs):
     instance.set_body_word_count()
     instance.save(update_fields=["body_word_count"])
+
+
+@receiver(page_published, sender=BlogPage)
+@receiver(page_unpublished, sender=BlogPage)
+def purge_index_page_on_publish(instance, **kwargs):
+    # Wagtail only purges the published page itself; the index lists it too.
+    purge_page_from_cache(instance.get_parent().specific)

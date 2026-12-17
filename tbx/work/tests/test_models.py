@@ -1,4 +1,5 @@
 from operator import attrgetter
+from unittest import mock
 
 from django.core.paginator import Page as PaginatorPage
 
@@ -94,3 +95,25 @@ class TestWorkPageFactory(WagtailPageTestCase):
         services = ServiceFactory.create_batch(size=3)
         another_page = WorkPageFactory(related_services=list(services))
         self.assertEqual(another_page.related_services.count(), 3)
+
+
+class TestWorkIndexPurgeOnPublish(WagtailPageTestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.work_index = WorkIndexPageFactory()
+
+    def test_publishing_purges_index(self):
+        for factory in (WorkPageFactory, HistoricalWorkPageFactory):
+            with self.subTest(factory=factory.__name__):
+                page = factory(parent=self.work_index, live=False)
+                with mock.patch("tbx.work.models.purge_page_from_cache") as purge:
+                    page.save_revision().publish()
+                purge.assert_called_once_with(self.work_index)
+
+    def test_unpublishing_purges_index(self):
+        for factory in (WorkPageFactory, HistoricalWorkPageFactory):
+            with self.subTest(factory=factory.__name__):
+                page = factory(parent=self.work_index)
+                with mock.patch("tbx.work.models.purge_page_from_cache") as purge:
+                    page.unpublish()
+                purge.assert_called_once_with(self.work_index)
