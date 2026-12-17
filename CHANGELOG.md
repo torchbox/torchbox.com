@@ -6,6 +6,8 @@ Add your changes to the Unreleased section and move them to the appropriate sect
 
 ## Unreleased
 
+- Purge the work and blog index pages from the front-end cache when a case study or blog post is published or unpublished
+
 ## 2026-12-09
 
 - [AHMJ-525](https://torchbox.atlassian.net/browse/AHMJ-525) - Re-enable Wagtail AI
